@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP 連結與 Icon 測試</title>
+
+    <!-- ============================================== -->
+    <!-- 3. 一般網頁 icon / 手機主畫面 icon 測試語法      -->
+    <!-- ============================================== -->
+    <!-- 一般瀏覽器分頁圖示 (加入 shortcut icon 提升舊版瀏覽器相容性) -->
+    <link rel="shortcut icon"
+        href="https://fastly.picsum.photos/id/1/32/32.jpg?hmac=qcz_c4KiXiTB1dMGE5A7Q-XgnkwzY7pxQsWD1PGkI4g"
+        type="image/x-icon">
+
+    <!-- iOS 加入主畫面時的 APP 圖示 (注意：圖檔必須為 PNG 且強烈建議為「實心背景」，透明背景在 iOS 會變黑塊) -->
+    <link rel="apple-touch-icon"
+        href="https://fastly.picsum.photos/id/2/180/180.jpg?hmac=91usIl_LGZE2QWSZQB0sa5ZZMX55ZYv2-Oze80AYesw"
+        sizes="180x180">
+
+    <!-- Android 加入主畫面時的 APP 圖示 (業界標準 PWA 做法：使用 manifest.json 保持 HTML 乾淨) -->
+    <link rel="manifest" href="./manifest.json">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+            color: #222;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .btn {
+            display: block;
+            padding: 16px 20px;
+            margin: 12px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .btn:active {
+            opacity: 0.7;
+        }
+
+        .btn-android {
+            background-color: #3DDC84;
+            color: #000;
+            box-shadow: 0 4px 10px rgba(61, 220, 132, 0.3);
+        }
+
+        .btn-ios {
+            background-color: #000000;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-web {
+            background-color: #ffffff;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>APP 連結與 Icon 測試</h1>
+    <p style="text-align: center; color: #666;">請在手機瀏覽器上開啟此頁面進行測試</p>
+
+    <div class="section">
+        <h2>1. Android 手機超連結 (Deep Link)</h2>
+        <p>測試喚醒 Android APP 的語法：</p>
+
+        <!-- (A) 一般 Custom Scheme (較舊的作法) -->
+        <a href="myapp://path/to/content" class="btn btn-android">Android Custom Scheme<br><small>(myapp://)</small></a>
+
+        <!-- (B) Intent URI (Android 官方推薦作法，支援 Fallback 到網頁或商店) -->
+        <a href="intent://path/to/content#Intent;scheme=myapp;package=com.example.myapp;S.browser_fallback_url=https%3A%2F%2Fexample.com;end"
+            class="btn btn-android">Android Intent URI<br><small>(支援 Fallback 機制)</small></a>
+    </div>
+
+    <div class="section">
+        <h2>2. iOS 手機超連結 (Deep Link)</h2>
+        <p>測試喚醒 iOS APP 的語法：</p>
+
+        <!-- (A) 一般 Custom Scheme -->
+        <a href="myapp://path/to/content" class="btn btn-ios">iOS Custom Scheme<br><small>(myapp://)</small></a>
+
+        <!-- (B) Universal Link (iOS 官方推薦，需搭配 HTTPS 與 aasa 檔案) -->
+        <!-- 注意：Universal Link 必須是 https 開頭，且點擊時網域必須與當前網域不同才會觸發 -->
+        <a href="https://your-app-domain.com/path" class="btn btn-ios">iOS Universal
+            Link<br><small>(https://)</small></a>
+    </div>
+
+    <div class="section">
+        <h2>3. 網頁與 Icon 預覽測試</h2>
+        <p>此頁面已設定圖示語法，請嘗試將此網頁<strong>「加入主畫面」</strong>以測試實際效果：</p>
+
+        <!-- Icon 預覽示意圖 -->
+        <div style="display: flex; justify-content: space-around; text-align: center; margin: 20px 0; flex-wrap: wrap;">
+            <div style="margin: 10px;">
+                <p style="margin-bottom: 8px; font-size: 14px; font-weight: bold;">網頁分頁 Icon<br><small>(32x32)</small>
+                </p>
+                <img src="https://fastly.picsum.photos/id/1/32/32.jpg?hmac=qcz_c4KiXiTB1dMGE5A7Q-XgnkwzY7pxQsWD1PGkI4g"
+                    alt="Favicon" style="border: 1px solid #ccc; width: 32px; height: 32px; margin-top: 24px;">
+            </div>
+            <div style="margin: 10px;">
+                <p style="margin-bottom: 8px; font-size: 14px; font-weight: bold;">iOS 桌面 Icon<br><small>(180x180,
+                        圓角)</small></p>
+                <img src="https://fastly.picsum.photos/id/2/180/180.jpg?hmac=91usIl_LGZE2QWSZQB0sa5ZZMX55ZYv2-Oze80AYesw"
+                    alt="iOS Icon"
+                    style="border-radius: 22%; box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 80px; height: 80px;">
+            </div>
+            <div style="margin: 10px;">
+                <p style="margin-bottom: 8px; font-size: 14px; font-weight: bold;">Android 桌面 Icon<br><small>(192x192,
+                        圓形)</small></p>
+                <img src="https://fastly.picsum.photos/id/3/192/192.jpg?hmac=0a4BKOUC2F0_TxVeG0Q1ZlvG1zcDOWZMvz0Ou15er7U"
+                    alt="Android Icon"
+                    style="border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 80px; height: 80px;">
+            </div>
+        </div>
+
+        <a href="https://www.google.com" target="_blank" class="btn btn-web">一般網頁超連結測試 (另開視窗)</a>
+    </div>
+
+</body>
+
+</html>

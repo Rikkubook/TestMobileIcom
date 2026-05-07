@@ -1,0 +1,16 @@
+{
+  "name": "APP 連結測試",
+  "short_name": "AppTest",
+  "icons": [
+    {
+      "src": "https://fastly.picsum.photos/id/3/192/192.jpg?hmac=0a4BKOUC2F0_TxVeG0Q1ZlvG1zcDOWZMvz0Ou15er7U",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}
